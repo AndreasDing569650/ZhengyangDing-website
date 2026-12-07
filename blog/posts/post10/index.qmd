@@ -1,0 +1,71 @@
+---
+title: "Predicting Flight Arrival Delays with Machine Learning"
+date: 2026-12-07
+categories:
+  - machine learning
+  - flight delays
+---
+
+## Introduction
+
+When a flight departs 30 minutes late, a reasonable estimate is that it will also arrive 30 minutes late. However, some flights make up part of the delay, while others fall further behind schedule. For passengers with connecting flights, even a few minutes may affect whether they can make their next flight.
+
+In this post, I examine whether information available at departure can help predict how much of a delay a flight will recover. I compare Random Forest and XGBoost with a simple benchmark, then examine which flights benefit most from the predictions.
+
+## 1. How much time do delayed flights make up?
+
+I obtained 2013 flight records from the U.S. Bureau of Transportation Statistics through R’s [nycflights13](https://nycflights13.tidyverse.org/reference/flights.html) package. The original sample includes 336,776 scheduled flights from JFK, LaGuardia, and Newark. After excluding observations with missing information, I retained 327,346 flights.
+
+Among the 89,581 flights that departed late in the training sample, the average departure delay was 41.60 minutes. The average arrival delay was 37.20 minutes, a reduction of 4.40 minutes.
+
+![Each point represents one flight. Points below the dashed line indicate that the flight made up time between departure and arrival.](figure/figure1_departure_arrival_delay.png){#fig-delays fig-alt="Departure and arrival delays in the training sample, with the average arrival delay generally below the dashed equality line."}
+
+Interestingly, 65.30% of these late departures recovered some time, but only 26.82% arrived on time or early. A flight can therefore make up part of its delay and still leave passengers with considerably less time to transfer.
+
+## 2. How did I train and select the models?
+
+The simple benchmark assigns each flight its observed departure delay as its predicted arrival delay.
+
+For both machine-learning models, I calculated the change in delay by subtracting departure delay from arrival delay. I then added the predicted change to the observed departure delay. For example, if a flight leaves 30 minutes late and the model predicts a 10-minute recovery, the predicted arrival delay is 20 minutes.
+
+Both models use departure delay, airline, origin and destination airports, distance, scheduled departure hour, day of the week, and month. I excluded actual flight duration because it is unknown at departure.
+
+I used 217,727 flights from January through August for training and 55,628 from September and October for validation. I selected the settings with the lowest validation mean absolute error (MAE), which measures how many minutes a prediction misses by on average.
+
+Random Forest averages predictions across decision trees. I tested nine combinations of settings. The selected forest used 500 trees, considered two predictors at each split, and had a minimum node size of 50.
+
+XGBoost builds trees sequentially to correct earlier prediction errors. Among twelve combinations, the selected model used 500 boosting rounds, a maximum depth of three, and a learning rate of 0.10.
+
+Random Forest had a slightly lower validation MAE, 11.60 minutes compared with 11.67 for XGBoost. I selected Random Forest and refitted both models using January through October before evaluating them on the same 53,991 flights from November and December.
+
+## 3. Did prediction accuracy improve?
+
+| Model | MAE (minutes) | RMSE (minutes) | MAE reduction |
+|:--|--:|--:|--:|
+| Departure delay | 13.05 | 17.01 | — |
+| Random Forest | **12.16** | **16.75** | **6.84%** |
+| XGBoost | 12.28 | 17.04 | 5.96% |
+
+: MAE reductions are relative to the departure-delay benchmark. Root mean squared error (RMSE) gives greater weight to larger errors. {#tbl-predictions}
+
+Both models reduced MAE. However, only Random Forest also reduced RMSE. The share of predictions within 15 minutes of the actual arrival time increased from 67.82% for the benchmark to 71.37% for Random Forest.
+
+Random Forest reduced MAE by 18.97% during validation, but only 6.84% during testing. One reason is that the benchmark became more accurate. Across all flights, the average time recovered fell from 8.46 minutes in September and October to 3.28 minutes in November and December.
+
+The improvement varied with the initial delay. Random Forest reduced MAE by 8.05% for flights departing early or on time, compared with only 3.34% for flights departing more than an hour late.
+
+## 4. Which information helped predict changes in delay?
+
+I randomly shuffled each predictor across test flights ten times and calculated the average increase in MAE. A larger increase suggests that the model relied more heavily on that predictor.
+
+![Shuffling airline information increased MAE by about three times as much as shuffling scheduled departure hour.](figure/figure2_permutation_importance.png){#fig-importance fig-alt="Random Forest permutation importance led by airline at 0.325 minutes, followed by scheduled departure hour at 0.107 minutes."}
+
+Airline ranked first, possibly reflecting differences in schedules or route networks. Flight distance contributed very little additional information.
+
+The relatively low ranking of departure delay surprised me given its correlation of 0.918 with arrival delay in the training sample. However, I kept the original departure delay fixed when adding the predicted change. Shuffling departure delay inside the forest therefore measures only how much it helps predict the subsequent change.
+
+## Takeaway
+
+I would choose Random Forest because it had the lowest validation MAE and performed best on both test measures. Its 6.84% reduction in MAE amounts to approximately 54 seconds per flight.
+
+My main takeaway is that the average improvement can hide differences across flights. For passengers already facing a departure delay of more than an hour, the reduction in average prediction error was only about 30 seconds.

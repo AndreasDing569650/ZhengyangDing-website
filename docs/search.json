@@ -46,7 +46,7 @@
     "href": "blog/index.html",
     "title": "Blog",
     "section": "",
-    "text": "Improving Stock Investment Strategies with Gradient Boosting\n\n\n\n\n\n\n\n\nNov 16, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nSeeing Statistical Inference Through Simulation\n\n\n\n\n\n\n\n\nNov 1, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nUrbanization and Economic Development: An Interactive View\n\n\n\n\n\n\n\n\nOct 26, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nMatching Parents and Children with SQL in Python\n\n\n\n\n\n\n\n\nOct 22, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nMatching Parents and Children with SQL in Python\n\n\n\n\n\n\n\n\nOct 22, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nThe Geography of U.S. Income Distribution: A Decade of Sticky Divides\n\n\n\n\n\n\n\n\nOct 19, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nHousing Affordability in the United States: Prices, Mortgage Rates, and Household Income\n\n\n\n\n\n\n\n\nOct 5, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nHow are Educational Attainment and Labor Market Outcomes Related in the U.S.?\n\n\n\n\n\n\n\n\nSep 28, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nAre Ratings of Films Within Top Lists Still Valuable?\n\n\n\n\n\n\n\n\nSep 21, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nLagrange Multipliers: Making the Best Decision Under Constraints\n\n\n\n\n\n\n\n\nSep 14, 2026\n\n\n\n\n\nNo matching items"
+    "text": "Predicting Flight Arrival Delays with Machine Learning\n\n\n\n\n\n\n\n\nDec 7, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nImproving Stock Investment Strategies with Gradient Boosting\n\n\n\n\n\n\n\n\nNov 16, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nSeeing Statistical Inference Through Simulation\n\n\n\n\n\n\n\n\nNov 1, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nUrbanization and Economic Development: An Interactive View\n\n\n\n\n\n\n\n\nOct 26, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nMatching Parents and Children with SQL in Python\n\n\n\n\n\n\n\n\nOct 22, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nMatching Parents and Children with SQL in Python\n\n\n\n\n\n\n\n\nOct 22, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nThe Geography of U.S. Income Distribution: A Decade of Sticky Divides\n\n\n\n\n\n\n\n\nOct 19, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nHousing Affordability in the United States: Prices, Mortgage Rates, and Household Income\n\n\n\n\n\n\n\n\nOct 5, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nHow are Educational Attainment and Labor Market Outcomes Related in the U.S.?\n\n\n\n\n\n\n\n\nSep 28, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nAre Ratings of Films Within Top Lists Still Valuable?\n\n\n\n\n\n\n\n\nSep 21, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nLagrange Multipliers: Making the Best Decision Under Constraints\n\n\n\n\n\n\n\n\nSep 14, 2026\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "blog/posts/post1/Untitled.html",
@@ -726,5 +726,54 @@
     "title": "Improving Stock Investment Strategies with Gradient Boosting",
     "section": "4. Did the changes produce better investment performance?",
     "text": "4. Did the changes produce better investment performance?\nEach month, both models select the ten highest-predicted stocks and apply the classroom portfolio procedure. The comparison includes 34 monthly portfolios, from January 2024 through October 2026.\n\n\n\n\n\n\nFigure 4: The revised model experiences larger swings and finishes slightly below the original model.\n\n\n\n\n\n\nTable 2: Hypothetical results calculated using the classroom backtest procedure. Cumulative values compound monthly returns; risk measures use monthly observations.\n\n\n\n\n\n\n\n\n\n\n\nStrategy\nCumulative return\nMonthly return standard deviation\nMonthly-endpoint maximum drawdown\n\n\n\n\nOriginal XGBoost\n437.39%\n8.66%\n−11.80%\n\n\nImproved XGBoost\n432.37%\n16.35%\n−28.06%\n\n\nEqual-weight universe\n61.93%\n2.97%\n−7.29%\n\n\nSPY\n69.26%\n3.18%\n−6.28%\n\n\n\n\n\n\nThe model indices exceeded both simple benchmarks, but the revised model offered no improvement over the original’s final return. Its monthly volatility was approximately 1.89 times as large, and its drawdown was deeper.\nInterestingly, its average monthly return was higher: 6.15%, versus 5.41%. Compounding explains the difference. Larger fluctuations can reduce long-run growth, so a higher arithmetic average does not guarantee a higher final value."
+  },
+  {
+    "objectID": "blog/posts/post10/index.html",
+    "href": "blog/posts/post10/index.html",
+    "title": "Predicting Flight Arrival Delays with Machine Learning",
+    "section": "",
+    "text": "When a flight departs 30 minutes late, a reasonable estimate is that it will also arrive 30 minutes late. However, some flights make up part of the delay, while others fall further behind schedule. For passengers with connecting flights, even a few minutes may affect whether they can make their next flight.\nIn this post, I examine whether information available at departure can help predict how much of a delay a flight will recover. I compare Random Forest and XGBoost with a simple benchmark, then examine which flights benefit most from the predictions."
+  },
+  {
+    "objectID": "blog/posts/post10/index.html#introduction",
+    "href": "blog/posts/post10/index.html#introduction",
+    "title": "Predicting Flight Arrival Delays with Machine Learning",
+    "section": "",
+    "text": "When a flight departs 30 minutes late, a reasonable estimate is that it will also arrive 30 minutes late. However, some flights make up part of the delay, while others fall further behind schedule. For passengers with connecting flights, even a few minutes may affect whether they can make their next flight.\nIn this post, I examine whether information available at departure can help predict how much of a delay a flight will recover. I compare Random Forest and XGBoost with a simple benchmark, then examine which flights benefit most from the predictions."
+  },
+  {
+    "objectID": "blog/posts/post10/index.html#how-much-time-do-delayed-flights-make-up",
+    "href": "blog/posts/post10/index.html#how-much-time-do-delayed-flights-make-up",
+    "title": "Predicting Flight Arrival Delays with Machine Learning",
+    "section": "1. How much time do delayed flights make up?",
+    "text": "1. How much time do delayed flights make up?\nI obtained 2013 flight records from the U.S. Bureau of Transportation Statistics through R’s nycflights13 package. The original sample includes 336,776 scheduled flights from JFK, LaGuardia, and Newark. After excluding observations with missing information, I retained 327,346 flights.\nAmong the 89,581 flights that departed late in the training sample, the average departure delay was 41.60 minutes. The average arrival delay was 37.20 minutes, a reduction of 4.40 minutes.\n\n\n\n\n\n\nFigure 1: Each point represents one flight. Points below the dashed line indicate that the flight made up time between departure and arrival.\n\n\n\nInterestingly, 65.30% of these late departures recovered some time, but only 26.82% arrived on time or early. A flight can therefore make up part of its delay and still leave passengers with considerably less time to transfer."
+  },
+  {
+    "objectID": "blog/posts/post10/index.html#how-did-i-train-and-select-the-models",
+    "href": "blog/posts/post10/index.html#how-did-i-train-and-select-the-models",
+    "title": "Predicting Flight Arrival Delays with Machine Learning",
+    "section": "2. How did I train and select the models?",
+    "text": "2. How did I train and select the models?\nThe simple benchmark assigns each flight its observed departure delay as its predicted arrival delay.\nFor both machine-learning models, I calculated the change in delay by subtracting departure delay from arrival delay. I then added the predicted change to the observed departure delay. For example, if a flight leaves 30 minutes late and the model predicts a 10-minute recovery, the predicted arrival delay is 20 minutes.\nBoth models use departure delay, airline, origin and destination airports, distance, scheduled departure hour, day of the week, and month. I excluded actual flight duration because it is unknown at departure.\nI used 217,727 flights from January through August for training and 55,628 from September and October for validation. I selected the settings with the lowest validation mean absolute error (MAE), which measures how many minutes a prediction misses by on average.\nRandom Forest averages predictions across decision trees. I tested nine combinations of settings. The selected forest used 500 trees, considered two predictors at each split, and had a minimum node size of 50.\nXGBoost builds trees sequentially to correct earlier prediction errors. Among twelve combinations, the selected model used 500 boosting rounds, a maximum depth of three, and a learning rate of 0.10.\nRandom Forest had a slightly lower validation MAE, 11.60 minutes compared with 11.67 for XGBoost. I selected Random Forest and refitted both models using January through October before evaluating them on the same 53,991 flights from November and December."
+  },
+  {
+    "objectID": "blog/posts/post10/index.html#did-prediction-accuracy-improve",
+    "href": "blog/posts/post10/index.html#did-prediction-accuracy-improve",
+    "title": "Predicting Flight Arrival Delays with Machine Learning",
+    "section": "3. Did prediction accuracy improve?",
+    "text": "3. Did prediction accuracy improve?\n\n\n\nTable 1: MAE reductions are relative to the departure-delay benchmark. Root mean squared error (RMSE) gives greater weight to larger errors.\n\n\n\n\n\nModel\nMAE (minutes)\nRMSE (minutes)\nMAE reduction\n\n\n\n\nDeparture delay\n13.05\n17.01\n—\n\n\nRandom Forest\n12.16\n16.75\n6.84%\n\n\nXGBoost\n12.28\n17.04\n5.96%\n\n\n\n\n\n\nBoth models reduced MAE. However, only Random Forest also reduced RMSE. The share of predictions within 15 minutes of the actual arrival time increased from 67.82% for the benchmark to 71.37% for Random Forest.\nRandom Forest reduced MAE by 18.97% during validation, but only 6.84% during testing. One reason is that the benchmark became more accurate. Across all flights, the average time recovered fell from 8.46 minutes in September and October to 3.28 minutes in November and December.\nThe improvement varied with the initial delay. Random Forest reduced MAE by 8.05% for flights departing early or on time, compared with only 3.34% for flights departing more than an hour late."
+  },
+  {
+    "objectID": "blog/posts/post10/index.html#which-information-helped-predict-changes-in-delay",
+    "href": "blog/posts/post10/index.html#which-information-helped-predict-changes-in-delay",
+    "title": "Predicting Flight Arrival Delays with Machine Learning",
+    "section": "4. Which information helped predict changes in delay?",
+    "text": "4. Which information helped predict changes in delay?\nI randomly shuffled each predictor across test flights ten times and calculated the average increase in MAE. A larger increase suggests that the model relied more heavily on that predictor.\n\n\n\n\n\n\nFigure 2: Shuffling airline information increased MAE by about three times as much as shuffling scheduled departure hour.\n\n\n\nAirline ranked first, possibly reflecting differences in schedules or route networks. Flight distance contributed very little additional information.\nThe relatively low ranking of departure delay surprised me given its correlation of 0.918 with arrival delay in the training sample. However, I kept the original departure delay fixed when adding the predicted change. Shuffling departure delay inside the forest therefore measures only how much it helps predict the subsequent change."
+  },
+  {
+    "objectID": "blog/posts/post10/index.html#takeaway",
+    "href": "blog/posts/post10/index.html#takeaway",
+    "title": "Predicting Flight Arrival Delays with Machine Learning",
+    "section": "Takeaway",
+    "text": "Takeaway\nI would choose Random Forest because it had the lowest validation MAE and performed best on both test measures. Its 6.84% reduction in MAE amounts to approximately 54 seconds per flight.\nMy main takeaway is that the average improvement can hide differences across flights. For passengers already facing a departure delay of more than an hour, the reduction in average prediction error was only about 30 seconds."
   }
 ]
